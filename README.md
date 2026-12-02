@@ -94,3 +94,25 @@ python3 -m unittest bencher_test.py diffusion_bench_test.py -v
 # Run a Wan 2.2 14B CFG x Ulysses sweep & generate executive HTML TCO report
 python3 bencher.py -c bencher_diffusion.json --modality=diffusion --simulate --output-dir ./out
 ```
+
+### Live Cloud TPU `v6e-1` Hardware Verification & Results
+Verified live (`--modality=diffusion` without `--simulate`) against a compiled TorchTPU `v6e-1` server (`europe-west4-a`, `libtpu 0.0.50`, `torch 2.14.0+cpu`):
+
+```bash
+sudo docker run --rm --privileged --net=host \
+  -v ~/omni-bench-o-matic:/workspace/omni-bench-o-matic \
+  -w /workspace/omni-bench-o-matic \
+  us-docker.pkg.dev/ml-oss-artifacts-published/torch-tpu-public-release-container/torch-tpu:latest \
+  python3 verify_omnibench_on_tpu.py
+```
+
+Observed output on `v6e-1`:
+```text
+Setting libtpu version to: 0.0.50
+PyTorch: 2.14.0+cpu | Accelerator available: True | Device count: 1
+Wrote 2 diffusion benchmark rows to /tmp/.../diffusion_live_v6e1.csv
+Generated Executive HTML TCO Report at /tmp/.../live_report.html
+Wan2.2-T2V-14B-Diffusers,TPU v6e-8 Spot,1,720p_16_9,49,10,1,1,True,0.8,0.01,0.0,0.002475,36000.0,0.1,42.5,0.992
+Wan2.2-T2V-14B-Diffusers,TPU v6e-8 Spot,1,480p_16_9,49,10,1,1,True,0.17,0.01,0.0,0.001807,36000.0,0.1,42.5,0.992
+ALL_OMNIBENCH_TPU_CHECKS_PASSED
+```
