@@ -1,0 +1,26 @@
+[
+    {
+        "models": [
+            "gs://your-gcs-bucket/path/to/your/model"
+        ],
+        "accel_count": 4,
+        "server": {
+            "fixed_arguments": "--seed=42 --no-enable-log-requests --load_format runai_streamer",
+            "env": {
+                "MYVAR": "VALUE",
+                "MYVAR2": 1
+            },
+            "gpu-memory-utilization": [0.96],
+            "max-num-batched-tokens": [2048],
+            "max-num-seqs": [256],
+            "max-model-len": [2560]
+        },
+        "request": {
+            "fixed_arguments": "--backend vllm --percentile-metrics ttft,tpot,itl,e2el --metric-percentiles 95 --dataset-name random --seed=42 --ignore-eos",
+            "num-prompts": [300],
+            "random-input-len": [2000],
+            "random-output-len": [200],
+            "max-concurrency": [0.5, 1.5, 3.8, 6.3]
+        }
+    }
+]

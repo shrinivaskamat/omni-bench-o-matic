@@ -1,0 +1,23 @@
+[
+  {
+    "models": [
+      "Wan-AI/Wan2.2-T2V-14B-Diffusers"
+    ],
+    "accel_count": 8,
+    "hardwares": [
+      "TPU v6e-8 Spot",
+      "TPU v6e-8 3yr CUD",
+      "TPU v7x-8",
+      "4x NVIDIA B200 (fal.ai baseline)"
+    ],
+    "resolutions": [
+      "720p_16_9",
+      "480p_16_9"
+    ],
+    "num_frames": [49],
+    "denoising_steps": [30],
+    "cfg_parallel": [1, 2],
+    "ulysses_degree": [1, 2, 4, 8],
+    "vae_slicing": [true]
+  }
+]
